@@ -29,36 +29,38 @@ export const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="login-form">
-      <h2>Iniciar sesión</h2>
+    <div className="login-page">
+      <form onSubmit={handleSubmit} className="login-form">
+        <h2>Iniciar sesión</h2>
 
-      <div className="form-group">
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          placeholder="Correo electronico"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Correo electronico"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <div className="form-group">
-        <label>Password</label>
-        <input
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-      </div>
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      <button className="btn bg-primary" type="submit">
-        Ingresar
-      </button>
-    </form>
+        <button className="btn bg-primary" type="submit">
+          Ingresar
+        </button>
+      </form>
+    </div>
   );
 };

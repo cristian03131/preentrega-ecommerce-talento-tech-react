@@ -4,7 +4,7 @@ import { getAuth } from "firebase/auth";
 
 // Tu configuración de Firebase obtenida de la consola
 const firebaseConfig = {
-  apiKey: "AIzaSyALKobQcHsxokausQIQaFTSHPhdf9LAV9w",
+  apiKey: "AIzaSyAlKobQcHsxokausQIqAFTSHPhdf9LAV9w",
   authDomain: "libreria-universo-react.firebaseapp.com",
   projectId: "libreria-universo-react",
   storageBucket: "libreria-universo-react.firebasestorage.app",
