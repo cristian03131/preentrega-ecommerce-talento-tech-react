@@ -5,7 +5,16 @@ import { useAuth } from "../../../context/AuthContext";
 export const Dashboard = () => {
   const { logout } = useAuth();
 
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/admin/login"); // o "/" si preferís volver a la tienda
+  };
+
   return (
+  <div className="contenedorDashBoard">
+
     <div className="dashboard">
       <header className="dashboard-header">
         <h2>Panel de administración</h2>
@@ -14,7 +23,7 @@ export const Dashboard = () => {
           <Link className="btn btn-secondary" to="/">
             Volver a la tienda
           </Link>
-          <button className="btn bg-delete primary" onClick={logout}>
+          <button className="btn bg-delete primary" onClick={handleLogout}>
             Cerrar sesión
           </button>
         </div>
@@ -28,11 +37,11 @@ export const Dashboard = () => {
             ➕ Cargar
           </Link>
 
-          <Link to="#" className="action-card disabled">
+          <Link to="/admin/products" className="action-card">
             ✏️ Modificar
           </Link>
 
-          <Link to="#" className="action-card disabled">
+          <Link to="/admin/products" className="action-card">
             🗑️ Eliminar
           </Link>
         </div>
@@ -43,5 +52,8 @@ export const Dashboard = () => {
         <p>Desde este panel podés gestionar los productos de la tienda.</p>
       </section>
     </div>
+
+  </div>
+    
   );
 };

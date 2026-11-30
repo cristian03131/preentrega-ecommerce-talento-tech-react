@@ -7,7 +7,7 @@ export const ProductFormUI = ({
   onSubmit,
 }) => {
   return (
-    <section>
+    <section className="product-form-container">
       <form className="product-form" onSubmit={onSubmit}>
         <h2>Agregar nuevo libro</h2>
 
@@ -21,6 +21,41 @@ export const ProductFormUI = ({
           />
           {errors.name && <p className="error">{errors.name}</p>}
         </div>
+
+        <div>
+          <label>Autor:</label>
+          <input
+            type="text"
+            name="author"
+            value={product.author}
+            onChange={onChange}
+          />
+          {errors.author && <p className="error">{errors.author}</p>}
+        </div>
+
+        <div>
+          <label>Editorial:</label>
+          <input
+            type="text"
+            name="editorial"
+            value={product.editorial}
+            onChange={onChange}
+          />
+          {errors.editorial && <p className="error">{errors.editorial}</p>}
+        </div>
+
+        <div>
+          <label>Año:</label>
+          <input
+            type="number"
+            name="year"
+            value={product.year}
+            onChange={onChange}
+            min="0"
+          />
+          {errors.year && <p className="error">{errors.year}</p>}
+        </div>
+
         <div>
           <label>Precio:</label>
           <input

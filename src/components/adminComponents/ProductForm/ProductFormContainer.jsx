@@ -6,36 +6,41 @@ import { uploadImage } from "../../../services/uploadImage";
 import { createProduct } from "../../../services/productsService";
 import "./ProductFormContainer.css";
 
+const INITIAL_PRODUCT = {
+  name: "",
+  author: "",
+  editorial: "",
+  year: "",
+  price: "",
+  category: "",
+  description: "",
+};
+
 export const ProductFormContainer = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
-  const [product, setProduct] = useState({
-    name: "",
-    price: "",
-    category: "",
-    description: "",
-  });
+  const [product, setProduct] = useState(INITIAL_PRODUCT);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setProduct({ ...product, [name]: value });
+    setProduct((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files[0] || null;
-    setFile(file);
+    const selectedFile = e.target.files[0] || null;
+    setFile(selectedFile);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    //modificamos los estados para el "loading mientras se procesa"
+    // modificamos los estados para el "loading mientras se procesa"
     setErrors({});
     setLoading(true);
 
-    //validar inputs
+    // validar inputs
     const newErrors = validateProduct({ ...product, file });
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -44,23 +49,28 @@ export const ProductFormContainer = () => {
     }
 
     try {
-      //subir la imagen
+      // subir la imagen
       const imageUrl = await uploadImage(file);
 
-      //armar la estructura del producto
+      // armar la estructura del producto
       const productData = {
         ...product,
+        name: product.name.trim(),
+        author: product.author.trim(),
+        editorial: product.editorial.trim(),
+        year: Number(product.year),
         price: Number(product.price),
         image: imageUrl,
       };
 
-      //alta
+      // alta
       const id = await createProduct(productData);
-      //vaciar formulario
-      setProduct({ name: "", price: "", category: "", description: "" });
+
+      // vaciar formulario
+      setProduct(INITIAL_PRODUCT);
       setFile(null);
 
-      //navegar a la pagina de exito
+      // navegar a la pagina de exito
       navigate(`/admin/products/success/${id}`, { replace: true });
     } catch (error) {
       setErrors({ general: error.message });

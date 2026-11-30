@@ -1,13 +1,46 @@
-.dashboard {
-  max-width: 950px;
-  margin: 2rem auto;
+/* ---------------- DASHBOARD (UNIVERSE ADMIN) ---------------- */
+
+.contenedorDashBoard {
+  width: 100%;
+  min-height: 100vh; /* Ocupa todo el alto de la pantalla */
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente */
   padding: 2rem;
+  margin: 0;
+  box-sizing: border-box;
+  
+  /* --- NUEVO FONDO MEJORADO --- */
+  /* 1. Overlay oscuro: oscurece la imagen de fondo para mejorar el contraste de los textos claros */
+  background-image: 
+    linear-gradient(rgba(86, 86, 87, 0.85), rgba(49, 49, 60, 0.9)),
+    url("../../../assets/pasillo.jpg");
+    
+  /* 2. Propiedades del fondo */
+  background-size: cover;       /* Cubre toda el área sin deformarse */
+  background-position: center;  /* Centra la imagen */
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+}
 
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+.dashboard {
+  width: 100%;
+  max-width: 960px; /* Define un ancho máximo razonable para pantallas grandes */
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 2.5rem;
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  /* --- ESTILO DE TARJETA MODERNO (GLASS EFFECT) --- */
+  /* Fondo blanco semitransparente */
+  background: rgba(255, 255, 255, 0.98);
+  /* Borde sutil para darle definición */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  /* Efecto de desenfoque detrás de la tarjeta (si el navegador lo soporta) */
+  backdrop-filter: blur(8px);
+  
+  /* Sombra profunda para despegarla del fondo */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- HEADER ---------- */
@@ -20,17 +53,20 @@
   padding-bottom: 1.5rem;
   margin-bottom: 2rem;
 
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .dashboard-header h2 {
-  font-size: 2rem;
-  color: var(--text);
+  font-size: 2.2rem; /* Un poco más grande para jerarquía */
+  font-weight: 700;
+  color: #111827; /* Usé un color oscuro definido para asegurar contraste */
+  margin: 0;
 }
 
 .header-actions {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
 /* ---------- ACCIONES ---------- */
@@ -41,42 +77,48 @@
 
 .dashboard-actions h3,
 .dashboard-help h3 {
-  margin-bottom: 1rem;
-  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  color: #1f2937;
 }
 
 .actions-grid {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .action-card {
   flex: 1;
 
-  padding: 1.5rem;
+  padding: 2rem;
 
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  /* Fondo de la tarjeta (usando un tono gris claro neutro) */
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
 
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
+  color: #374151;
+  text-decoration: none; /* Por si son enlaces */
 
-  transition: 0.25s;
+  transition: all 0.25s ease;
 }
 
 .action-card:hover:not(.disabled) {
-  transform: translateY(-3px);
+  transform: translateY(-4px); /* Un poco más de movimiento al hover */
 
-  border-color: var(--primary);
-
-  background: var(--primary);
+  /* Al hover, usa tu variable '--primary' */
+  background: var(--primary, #d97706);
+  border-color: var(--primary, #d97706);
   color: white;
+  box-shadow: 0 10px 15px -3px rgba(217, 119, 6, 0.3);
 }
 
 .action-card.disabled {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -84,33 +126,60 @@
 /* ---------- AYUDA ---------- */
 
 .dashboard-help {
-  padding: 1.5rem;
+  padding: 2rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
 
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.dashboard-help h3 {
+  margin-top: 0;
 }
 
 .dashboard-help p {
-  color: var(--text-secondary);
-  line-height: 1.6;
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.8;
+  margin-bottom: 0;
 }
 
-/* ---------- BOTONES ---------- */
+/* ---------- BOTONES (REFINADOS) ---------- */
 
-.header-actions .btn:last-child:hover {
-  filter: brightness(0.9);
+/* Clase genérica btn que deberías agregar en tu HTML junto a btn-secondary y bg-delete */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-secondary {
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-
-  transition: 0.25s;
+  border: 1px solid #d1d5db;
+  color: #374151;
 }
 
 .btn-secondary:hover {
-  background: var(--card);
-  border-color: var(--primary);
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+/* Botón de cerrar sesión (suponiendo que tiene clases como 'btn bg-delete primary') */
+.bg-delete.primary {
+  background: var(--primary, #d97706);
+  color: white;
+  border: none;
+}
+
+.header-actions .bg-delete.primary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.3);
 }

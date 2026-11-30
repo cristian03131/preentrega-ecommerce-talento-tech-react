@@ -1,10 +1,12 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
   query,
+  updateDoc,
   where,
 } from "firebase/firestore";
 import { db } from "../firebase/config";
@@ -99,6 +101,34 @@ export const createProduct = async (productData) => {
     return docRef.id; // opcional, por si quieren usar el id para algo
   } catch (error) {
     console.error("Error al crear producto:", error);
+    throw error;
+  }
+};
+
+/* -------------------------------------------------------------------------- */
+/*                            MODIFICAR PRODUCTO                              */
+/* -------------------------------------------------------------------------- */
+export const updateProduct = async (id, updatedData) => {
+  try {
+    const productRef = doc(productsRef, id);
+    await updateDoc(productRef, updatedData);
+    return true;
+  } catch (error) {
+    console.error("Error al actualizar producto:", error);
+    throw error;
+  }
+};
+
+/* -------------------------------------------------------------------------- */
+/*                             ELIMINAR PRODUCTO                              */
+/* -------------------------------------------------------------------------- */
+export const deleteProduct = async (id) => {
+  try {
+    const productRef = doc(productsRef, id);
+    await deleteDoc(productRef);
+    return true;
+  } catch (error) {
+    console.error("Error al eliminar producto:", error);
     throw error;
   }
 };
