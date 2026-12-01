@@ -5,11 +5,17 @@ export const ProductFormUI = ({
   onChange,
   onFileChange,
   onSubmit,
+  title = "Agregar nuevo libro",
+  submitText = "Guardar",
 }) => {
   return (
     <section className="product-form-container">
       <form className="product-form" onSubmit={onSubmit}>
-        <h2>Agregar nuevo libro</h2>
+        <h2>{title}</h2>
+        
+        <button className="btn bg-primary" type="submit" disabled={loading}>
+          {loading ? "Guardando..." : submitText}
+        </button>
 
         <div>
           <label>Nombre:</label>
