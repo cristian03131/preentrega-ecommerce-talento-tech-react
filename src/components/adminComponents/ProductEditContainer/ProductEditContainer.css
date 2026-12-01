@@ -1,0 +1,57 @@
+.product-edit-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1rem 3rem;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(rgba(39, 34, 55, 0.82), rgba(66, 60, 86, 0.88)),
+    url("../../../assets/pasillo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.product-edit-header {
+  max-width: 680px;
+  margin: 0 auto 1.25rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(252, 250, 246, 0.96);
+  color: #111827;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.product-edit-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #111827;
+}
+
+.product-edit-header .btn {
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-edit-header .btn:hover {
+  border-color: #d4af37;
+  transform: translateY(-1px);
+}
+
+/* Evita que el contenedor interno duplique fondo o min-height */
+.product-edit-container .product-form-container {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+}

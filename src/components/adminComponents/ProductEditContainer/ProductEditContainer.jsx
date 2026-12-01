@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   getProductById,
   updateProduct,
@@ -88,7 +88,10 @@ export const ProductEditContainer = () => {
     e.preventDefault();
     setServerError(null);
 
-    const validationErrors = validateProduct({ ...product, file }, { isEdit: true });
+    const validationErrors = validateProduct(
+      { ...product, file },
+      { isEdit: true }
+    );
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
@@ -100,9 +103,11 @@ export const ProductEditContainer = () => {
         imageUrl = await uploadImage(file);
       }
 
+      const trimmedName = product.name.trim();
+
       await updateProduct(id, {
         ...product,
-        name: product.name.trim(),
+        name: trimmedName,
         author: product.author.trim(),
         editorial: product.editorial.trim(),
         category: product.category.trim(),
@@ -112,7 +117,12 @@ export const ProductEditContainer = () => {
         image: imageUrl,
       });
 
-      navigate("/admin/products");
+      navigate(`/admin/products/success/${id}`, {
+        state: {
+          mode: "edit",
+          productName: trimmedName,
+        },
+      });
     } catch (err) {
       console.error("Error al actualizar el libro:", err);
       setServerError(err.message || "No se pudieron guardar los cambios.");
@@ -121,17 +131,18 @@ export const ProductEditContainer = () => {
     }
   };
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/admin/products", { state: { mode: "edit" } });
+    }
+  };
+
   if (loading) return <p>Cargando datos del libro...</p>;
 
   return (
     <section className="product-edit-container">
-      <div className="product-edit-header">
-        <h2>Editar libro</h2>
-        <Link className="btn btn-secondary" to="/admin/products">
-          Volver al listado
-        </Link>
-      </div>
-
       {serverError && <p className="error">{serverError}</p>}
 
       {!notFound && (
@@ -142,6 +153,9 @@ export const ProductEditContainer = () => {
           onChange={handleChange}
           onFileChange={handleFileChange}
           onSubmit={handleSubmit}
+          onBack={handleBack}
+          title="Editar libro"
+          submitText="Guardar cambios"
         />
       )}
     </section>

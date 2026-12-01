@@ -1,32 +1,57 @@
 .admin-products {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1.5rem;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1rem 3rem;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(rgba(39, 34, 55, 0.82), rgba(66, 60, 86, 0.88)),
+    url("../../../assets/pasillo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.admin-products-header,
+.admin-products-list {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .admin-products-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-products-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #ffffff;
 }
 
 .admin-products-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 
 .admin-product-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fcfaf6;
+  color: #111827;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   flex-wrap: wrap;
-  padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
 }
 
 .admin-product-info {
@@ -37,5 +62,22 @@
 
 .admin-product-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+.admin-product-actions .btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ffffff;
+  color: #111827;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.admin-product-actions .btn:hover:not(:disabled) {
+  border-color: #d4af37;
+  transform: translateY(-1px);
 }

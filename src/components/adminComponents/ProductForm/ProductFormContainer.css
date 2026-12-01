@@ -35,14 +35,24 @@
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
 }
 
-.product-form h2 {
-  margin: 0 0 1.5rem;
-  text-align: center;
+/* Cabecera interna: título a la izquierda, "Volver al listado" a la derecha */
+.product-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.product-form-header h2 {
+  margin: 0;
+  text-align: left;
   font-size: 1.75rem;
   color: #111827;
 }
 
-.product-form > div {
+.product-form > div:not(.product-form-header) {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -130,8 +140,24 @@
   margin-top: 0.5rem;
 }
 
-.product-form button[type="submit"],
-.product-form button {
+/* Botón de volver dentro de la cabecera */
+.product-form-header .btn {
+  width: auto;
+  margin-top: 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+}
+
+.product-form-header .btn:hover {
+  transform: translateY(-1px);
+  border-color: #d4af37;
+}
+
+/* Botón principal de guardar al final del formulario */
+.product-form button[type="submit"] {
   width: 100%;
   margin-top: 0.75rem;
   padding: 0.85rem 1.25rem;
@@ -141,8 +167,7 @@
   transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
-.product-form button[type="submit"]:hover,
-.product-form button:hover {
+.product-form button[type="submit"]:hover {
   transform: translateY(-1px);
   filter: brightness(0.96);
 }

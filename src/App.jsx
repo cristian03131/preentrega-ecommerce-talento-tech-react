@@ -11,7 +11,7 @@ import { Login } from "./components/Login/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 import { AdminProductsList } from "./components/adminComponents/AdminProductsList/AdminProductsList";
-import { ProductEditContainer } from "./components/adminComponents/ProductEdit/ProductEditContainer";
+import { ProductEditContainer } from "./components/adminComponents/ProductEditContainer/ProductEditContainer";
 
 function App() {
   return (

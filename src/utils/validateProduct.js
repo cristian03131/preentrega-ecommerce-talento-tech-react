@@ -1,4 +1,4 @@
-export const validateProduct = (product) => {
+export const validateProduct = (product, { isEdit = false } = {}) => {
   const errors = {};
   const currentYear = new Date().getFullYear();
 
@@ -15,11 +15,17 @@ export const validateProduct = (product) => {
   }
 
   const numericYear = Number(product.year);
-  if (!product.year || Number.isNaN(numericYear) || numericYear < 1000 || numericYear > currentYear + 1) {
-    errors.year = `Ingresá un año válido (entre 1000 y ${currentYear + 1})`;
+  if (
+    !product.year ||
+    !Number.isInteger(numericYear) ||
+    numericYear < 1 ||
+    numericYear > currentYear + 1
+  ) {
+    errors.year = `Ingresá un año válido (entre 1 y ${currentYear + 1})`;
   }
 
-  if (!product.price || Number(product.price) <= 0) {
+  const numericPrice = Number(product.price);
+  if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
     errors.price = "El precio debe ser mayor que 0";
   }
 
@@ -31,7 +37,8 @@ export const validateProduct = (product) => {
     errors.category = "La categoría es obligatoria";
   }
 
-  if (!product.file) {
+  const hasExistingImage = Boolean(product.image?.trim());
+  if (!product.file && (!isEdit || !hasExistingImage)) {
     errors.file = "Debes seleccionar una imagen";
   }
 

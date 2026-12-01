@@ -1,3 +1,18 @@
+import "./ProductFormContainer.css";
+
+const resolveImageSrc = (image) => {
+  if (!image) return "";
+  if (
+    image.startsWith("http") ||
+    image.startsWith("data:") ||
+    image.startsWith("blob:")
+  ) {
+    return image;
+  }
+  const cleanPath = image.replace(/^\/+/, "");
+  return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
+
 export const ProductFormUI = ({
   product,
   errors,
@@ -5,17 +20,26 @@ export const ProductFormUI = ({
   onChange,
   onFileChange,
   onSubmit,
+  onBack = null,
   title = "Agregar nuevo libro",
   submitText = "Guardar",
 }) => {
   return (
     <section className="product-form-container">
       <form className="product-form" onSubmit={onSubmit}>
-        <h2>{title}</h2>
-        
-        <button className="btn bg-primary" type="submit" disabled={loading}>
-          {loading ? "Guardando..." : submitText}
-        </button>
+        <div className="product-form-header">
+          <h2>{title}</h2>
+
+          {onBack && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={onBack}
+            >
+              Volver al listado
+            </button>
+          )}
+        </div>
 
         <div>
           <label>Nombre:</label>
@@ -96,13 +120,19 @@ export const ProductFormUI = ({
         </div>
 
         <div>
-          <label>Imagen:</label>
+          <label>{onBack ? "Imagen (opcional):" : "Imagen:"}</label>
+          {product.image && (
+            <img
+              src={resolveImageSrc(product.image)}
+              alt={product.name || "Portada actual del libro"}
+            />
+          )}
           <input type="file" accept="image/*" onChange={onFileChange} />
           {errors.file && <p className="error">{errors.file}</p>}
         </div>
 
         <button className="btn bg-primary" type="submit" disabled={loading}>
-          {loading ? "Guardando..." : "Guardar"}
+          {loading ? "Guardando..." : submitText}
         </button>
 
         {errors.general && <p className="error">{errors.general}</p>}
