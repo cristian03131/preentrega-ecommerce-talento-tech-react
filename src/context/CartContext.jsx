@@ -32,20 +32,25 @@ export const CartProvider = ({ children }) => {
 
   const addItem = (item) => {
     if (isInCart(item)) {
-      alert("El producto ya existe en el carrito");
+      alert(`"${item.name}" ya existe en el carrito`);
       return;
     }
     //Forma funcional "prev"
     //setCart(prev => [...prev, item])
-    setCart([...cart, item]);
-    alert("Producto agregado al carrito 🎉");
+   setCart([...cart, item]);
+    alert(`"${item.name}" agregado al carrito 🎉`);
   };
 
   //Eliminar del carrito
   const removeItem = (id) => {
+    const itemToRemove = cart.find((element) => element.id === id);
     const updatedCart = cart.filter((element) => element.id !== id);
     setCart(updatedCart);
-    alert("Producto eliminado ✅");
+    alert(
+      itemToRemove
+        ? `"${itemToRemove.name}" eliminado del carrito ✅`
+        : "Producto eliminado ✅"
+    );
 
     //Forma funcional "prev"
     //setCart((prev) => prev.filter((element) => element.id !== id));

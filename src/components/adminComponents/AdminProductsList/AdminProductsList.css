@@ -3,9 +3,10 @@
   width: 100%;
   padding: 2rem 1rem 3rem;
   box-sizing: border-box;
-  background-image:
-    linear-gradient(rgba(39, 34, 55, 0.82), rgba(66, 60, 86, 0.88)),
+  background-image: 
+    linear-gradient(rgba(30, 25, 20, 0.25), rgba(20, 18, 25, 0.38)),
     url("../../../assets/pasillo.jpg");
+    
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

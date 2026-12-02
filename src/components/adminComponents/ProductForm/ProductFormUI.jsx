@@ -21,6 +21,7 @@ export const ProductFormUI = ({
   onFileChange,
   onSubmit,
   onBack = null,
+  onBackPanel = null,
   title = "Agregar nuevo libro",
   submitText = "Guardar",
 }) => {
@@ -30,15 +31,29 @@ export const ProductFormUI = ({
         <div className="product-form-header">
           <h2>{title}</h2>
 
-          {onBack && (
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={onBack}
-            >
-              Volver al listado
-            </button>
-          )}
+          <div className="product-form-actions">
+            {onBackPanel && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onBackPanel}
+                disabled={loading}
+              >
+                Volver al panel
+              </button>
+            )}
+
+            {onBack && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onBack}
+                disabled={loading}
+              >
+                Volver al listado
+              </button>
+            )}
+          </div>
         </div>
 
         <div>

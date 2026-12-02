@@ -27,7 +27,7 @@ export const ItemDetail = ({
   const imageUrl = resolveImageUrl(image);
 
   const item = {
-    image: imageUrl,
+    image,
     id,
     name,
     author,

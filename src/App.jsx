@@ -12,6 +12,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 import { AdminProductsList } from "./components/adminComponents/AdminProductsList/AdminProductsList";
 import { ProductEditContainer } from "./components/adminComponents/ProductEditContainer/ProductEditContainer";
+import { SobreNosotros } from "./components/SobreNosotros/SobreNosotros";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/category/:category" element={<ItemListContainer />} />
         <Route path="/product/:id" element={<ItemDetailContainer />} />
         <Route path="/carrito" element={<CartView />} />
+        <Route path="/sobre-nosotros" element={<SobreNosotros />} />
       </Route>
 
       {/* Login por fuera de AdminLayout para acceder sin estar logueado */}

@@ -13,7 +13,7 @@
   /* --- NUEVO FONDO MEJORADO --- */
   /* 1. Overlay oscuro: oscurece la imagen de fondo para mejorar el contraste de los textos claros */
   background-image: 
-    linear-gradient(rgba(86, 86, 87, 0.85), rgba(49, 49, 60, 0.9)),
+    linear-gradient(rgba(30, 25, 20, 0.25), rgba(20, 18, 25, 0.38)),
     url("../../../assets/pasillo.jpg");
     
   /* 2. Propiedades del fondo */

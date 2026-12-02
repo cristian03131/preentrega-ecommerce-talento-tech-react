@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ProductFormUI } from "./ProductFormUI";
 import { validateProduct } from "../../../utils/validateProduct";
 import { uploadImage } from "../../../services/uploadImage";
-import { createProduct } from "../../../services/productsService";
+import { createProduct, getProducts } from "../../../services/productsService";
 import "./ProductFormContainer.css";
 
 const INITIAL_PRODUCT = {
@@ -15,6 +15,8 @@ const INITIAL_PRODUCT = {
   category: "",
   description: "",
 };
+
+const normalizeText = (value = "") => value.trim().toLowerCase();
 
 export const ProductFormContainer = () => {
   const navigate = useNavigate();
@@ -49,6 +51,25 @@ export const ProductFormContainer = () => {
     }
 
     try {
+      // verificar si ya existe un libro con el mismo nombre y autor
+      const existingProducts = await getProducts();
+      const targetName = normalizeText(product.name);
+      const targetAuthor = normalizeText(product.author);
+
+      const isDuplicate = existingProducts.some(
+        (item) =>
+          normalizeText(item.name) === targetName &&
+          normalizeText(item.author) === targetAuthor
+      );
+
+      if (isDuplicate) {
+        setErrors({
+          general: "Ya existe un libro registrado con ese nombre y autor.",
+        });
+        setLoading(false);
+        return;
+      }
+
       // subir la imagen
       const imageUrl = await uploadImage(file);
 
@@ -87,6 +108,7 @@ export const ProductFormContainer = () => {
       onChange={handleChange}
       onFileChange={handleFileChange}
       onSubmit={handleSubmit}
+      onBackPanel={() => navigate("/admin/dashboard")}
     />
   );
 };

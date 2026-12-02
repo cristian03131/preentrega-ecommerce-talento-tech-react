@@ -3,13 +3,14 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   width: 260px;
-  height: 480px;
+  min-height: 480px;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
 }
 
 .card:hover {
@@ -23,6 +24,7 @@
   object-fit: cover;
   border-radius: 4px;
   margin-bottom: 1rem;
+  display: block;
 }
 
 .card h3 {
@@ -49,10 +51,58 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: #27ae60;
+  text-align: center;
   margin-top: auto;
-  
 }
 
-.price{
-  text-align: center;
+/* ---------- MEDIA QUERIES ---------- */
+
+/* Tablets / pantallas medianas */
+@media (max-width: 768px) {
+  .card {
+    width: 220px;
+    min-height: 430px;
+    padding: 1rem;
+  }
+
+  .card img {
+    height: 280px;
+    margin-bottom: 0.75rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
+
+  .card .price {
+    font-size: 1.15rem;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .card {
+    width: 100%;
+    max-width: 340px;
+    min-height: auto;
+    padding: 0.9rem;
+  }
+
+  .card img {
+    height: 240px;
+  }
+
+  .card h3 {
+    font-size: 0.98rem;
+  }
+
+  .card .author,
+  .card .editorial {
+    font-size: 0.85rem;
+  }
+
+  .card .price {
+    font-size: 1.1rem;
+    margin-top: 0.75rem;
+  }
 }
