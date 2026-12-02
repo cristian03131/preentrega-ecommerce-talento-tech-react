@@ -68,3 +68,54 @@
   font-weight: 700;
   border-bottom: 2px solid #fff;
 }
+
+/* ---------- MEDIA QUERIES ---------- */
+@media (max-width: 600px) {
+  .ul {
+    gap: 8px;
+  }
+
+  .ul li {
+    min-width: 78px;
+    min-height: 32px;
+    border-radius: 6px;
+  }
+
+  .navLink {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+
+  .badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .ul {
+    gap: 5px;
+  }
+
+  .ul li {
+    min-width: auto;
+    min-height: 28px;
+    border-radius: 6px;
+  }
+
+  .navLink {
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    gap: 3px;
+  }
+
+  .badge {
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    font-size: 0.65rem;
+  }
+}

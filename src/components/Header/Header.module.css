@@ -7,6 +7,8 @@
   position: sticky;
   top: 0;
   z-index: 1000;
+  left: 0;
+  right: 0;
 }
 
 .headerContainer {
@@ -21,6 +23,7 @@
 .headerEnlaces {
   display: flex;
   align-items: center;
+  justify-content: center;
   margin-left: auto;
   margin-right: auto;
   gap: 20px;
@@ -52,7 +55,7 @@
   }
 
   .headerEnlaces {
-    margin: 0 0 0 auto;
+    margin: 0 auto;
     gap: 8px;
   }
 
@@ -78,7 +81,7 @@
   }
 
   .headerEnlaces {
-    margin: 0 0 0 auto;
+    margin: 0 auto;
     gap: 5px;
   }
 
