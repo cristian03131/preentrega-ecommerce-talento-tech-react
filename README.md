@@ -1,16 +1,33 @@
-# React + Vite
+# Librería Online — E-commerce en React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Trabajo Práctico Final del curso de React para Talento Tech.**
 
-Currently, two official plugins are available:
+Aplicación web de e-commerce enfocada en la venta de libros, desarrollada en **React** y **Vite**, con catálogo dinámico, vista de detalle, gestión de carrito y panel de administración con persistencia en **Firebase Firestore** y subida de portadas a **ImgBB**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Características principales
 
-## React Compiler
+* **Catálogo y filtrado:** visualización de libros disponibles y filtrado por categoría.
+* **Vista de detalle (`ItemDetail` / `ItemDetailContainer`):** información completa del libro (título, autor, editorial, año, categoría, descripción y precio) con soporte para imágenes externas (ImgBB) y rutas relativas adaptadas a `BASE_URL`.
+* **Carrito de compras (`CartContext` / `CartItem`):** agregar y eliminar libros, visualizar el subtotal/total y mantener una resolución de imágenes compatible con el despliegue en subrutas como GitHub Pages.
+* **Panel de administración y alta de libros (`ProductFormContainer` / `ProductFormUI`):** validación de formulario, prevención de duplicados por nombre y autor, subida de portada a ImgBB y creación/edición/eliminación de productos en Firestore.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+* **Frontend:** React, Vite, React Router DOM
+* **Estilos:** CSS Modules y hojas de estilo modulares
+* **Backend / Servicios:** Firebase Firestore (`productsService.js`), ImgBB API (`uploadImage.js`)
+* **Control de versiones y despliegue:** Git, GitHub y GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura del proyecto (referencial)
+
+* `src/components/` — Vistas y contenedores principales (catálogo, detalle, carrito y formulario de productos)
+* `src/context/` — Estado global del carrito (`CartContext`)
+* `src/services/` — Acceso a Firestore (`productsService.js`) y subida de imágenes (`uploadImage.js`)
+* `src/utils/` — Validaciones y utilidades auxiliares (como resolución de URLs de imagen)
+* `src/firebase/` — Configuración de Firebase
+
+## Instalación y ejecución en local
+
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/](https://github.com/)[tu-usuario]/trabajo-final-ecommerce-talento-tech-react.git
