@@ -39,7 +39,7 @@ Para probar las funciones de gestión y alta de libros sin necesidad de registra
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/cris03131/trabajo-final-ecommerce-talento-tech-react.git
+   git clone https://github.com/cristian03131/trabajo-final-ecommerce-talento-tech-react.git
    ```
 2. Entrar a la carpeta del proyecto:
    ```bash
