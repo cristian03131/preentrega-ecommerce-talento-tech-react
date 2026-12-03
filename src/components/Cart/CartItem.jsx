@@ -1,16 +1,22 @@
 import { useCart } from "../../context/CartContext";
-import "./Cart.css"; // O tu archivo de estilos correspondiente
+import { resolveImageUrl } from "../../utils/resolveImageUrl";
+import "./Cart.css";
 
 export const CartItem = ({ item }) => {
   const { removeItem } = useCart();
+  const imageUrl = resolveImageUrl(item.image);
 
   return (
     <div className="cart-item">
-      <img 
-        src={`${import.meta.env.BASE_URL}${item.image?.replace(/^\//, '')}`} 
-        alt={item.name} 
-        className="cart-item-image" 
-      />
+      {imageUrl ? (
+        <img
+          src={imageUrl}
+          alt={item.name}
+          className="cart-item-image"
+        />
+      ) : (
+        <div className="cart-item-image">Sin imagen</div>
+      )}
       <div className="cart-item-info">
         <h3>{item.name}</h3>
         <p>Autor: {item.author}</p>
