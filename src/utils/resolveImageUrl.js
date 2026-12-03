@@ -4,7 +4,7 @@ export const resolveImageUrl = (img) => {
 
   const base = import.meta.env.BASE_URL || "/";
   const cleanBase = base.endsWith("/") ? base : `${base}/`;
-  const cleanPath = img.replace(/^\/+/, "");
+  const cleanPath = img.replace(/^\.\/+/, "").replace(/^\/+/, "");
 
   return `${cleanBase}${cleanPath}`;
 };

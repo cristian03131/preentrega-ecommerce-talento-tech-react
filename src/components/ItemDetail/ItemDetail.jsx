@@ -1,16 +1,6 @@
 import styles from "./ItemDetail.module.css";
-import { useCart } from "../../context/CartContext"; // 1. Importamos el hook del carrito
-
-const resolveImageUrl = (img) => {
-  if (!img) return "";
-  if (/^https?:\/\//i.test(img)) return img;
-
-  const base = import.meta.env.BASE_URL || "/";
-  const cleanBase = base.endsWith("/") ? base : `${base}/`;
-  const cleanPath = img.replace(/^\/+/, "");
-
-  return `${cleanBase}${cleanPath}`;
-};
+import { useCart } from "../../context/CartContext";
+import { resolveImageUrl } from "../../utils/resolveImageUrl";
 
 export const ItemDetail = ({
   image,
@@ -23,11 +13,11 @@ export const ItemDetail = ({
   price,
   category,
 }) => {
-  const { addItem } = useCart(); // 2. Extraemos la función addItem
+  const { addItem } = useCart();
   const imageUrl = resolveImageUrl(image);
 
   const item = {
-    image,
+    image: imageUrl,
     id,
     name,
     author,
@@ -65,7 +55,6 @@ export const ItemDetail = ({
 
         <div className={styles.price}>${price}</div>
 
-        {/* 3. Conectamos el botón con el evento onClick */}
         <button
           type="button"
           className={styles.button}
